@@ -1,31 +1,41 @@
-import { StyleSheet } from 'react-native';
+import Button from "@/components/Button";
+import { StyleSheet, Text, View, } from "react-native";
+import { router } from "expo-router";
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
 
-export default function TabOneScreen() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Tab One</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/index.tsx" />
-    </View>
-  );
+
+export default function HomeScreen(){
+  return(
+    <>
+      <View style = {styles.container}>
+        <Text style = {styles.title}>Home</Text>
+      </View>
+      <View style = {styles.footer}>
+        <Button title = "Pular" variant="secondary"
+        onPress={() => router.replace('/onboarding')}
+        />
+        
+      </View>
+    </>
+  )
 }
 
-const styles = StyleSheet.create({
-  container: {
+const styles = StyleSheet.create({   
+  container:{
     flex: 1,
-    alignItems: 'center',
     justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: "#fff",
+    padding: 20,
+    gap: 16,
   },
-  title: {
-    fontSize: 20,
+  title:{
     fontWeight: 'bold',
+    fontSize:24
   },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
-  },
-});
+  footer:{
+    width: '100%',
+    gap: 12,
+    paddingBottom: 40
+  }
+})

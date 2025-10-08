@@ -1,6 +1,7 @@
-import { View, Text, Button, StyleSheet } from "react-native";
+import { View, Text, StyleSheet, Image } from "react-native";
+import Button from "../components/Button";
 import React, { useState} from "react";
-
+import {useRouter} from 'expo-router'
 const onboardingSteps = [
     {
         title: 'Merge Skills',
@@ -24,6 +25,7 @@ const onboardingSteps = [
 
 
 export default function OnboardingScreen() {
+    const router = useRouter();
     const [step, setStep] = useState(0)
 
 
@@ -31,12 +33,20 @@ export default function OnboardingScreen() {
         if (step < onboardingSteps.length - 1) {
             setStep(step + 1)
         } else {
-            //Home
+            router.replace('/')
         }
+    }
+
+    const handleSkip = () => {
+        router.replace('/');
     }
     return (
         <View style={styles.container}>
             <View style={styles.content}>
+                <Image 
+                style = {styles.logo}
+                source = {require('@/assets/images/mascote.png')}
+                />
                 <Text style={styles.title}>{onboardingSteps[step].title}</Text>
                 <Text style={styles.subtitle}>{onboardingSteps[step].subtitle}</Text>
             </View>
@@ -45,7 +55,9 @@ export default function OnboardingScreen() {
                 title = {step === onboardingSteps.length - 1 ? 'Começar' : 'Próximo'}
                 onPress = {handleNext}
                 />
-                <Button title = "Pular"/>
+                <Button title = "Pular" variant="secondary"
+                onPress={handleSkip}
+                />
             </View>
         </View>
     )
